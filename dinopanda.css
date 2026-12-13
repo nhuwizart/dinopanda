@@ -1421,7 +1421,7 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
 
-  background: #fff;
+  background: transparent;
   border-radius: 50%;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
 
@@ -1454,7 +1454,22 @@ h1, h2, h3 {
   }
 }
 
+/* Hiệu ứng rung lắc icon Zalo */
+@keyframes zalo-shake {
+  0%, 85%, 100% { transform: rotate(0deg); }
+  88%, 94% { transform: rotate(-10deg); }
+  91%, 97% { transform: rotate(10deg); }
+}
 
+.floating-zalo {
+  animation: zalo-shake 3s ease-in-out infinite;
+}
+
+/* Dừng rung khi rê chuột */
+.floating-zalo:hover {
+  animation: none;
+  transform: scale(1.1);
+}
 /* ==========================================================================
    Tablet Breakpoint (min-width: 768px)
    ========================================================================== */
