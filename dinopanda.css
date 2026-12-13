@@ -1410,8 +1410,8 @@ h1, h2, h3 {
 /* Floating Zalo Button */
 .floating-zalo {
   position: fixed;
-  right: 22px;
-  bottom: 200px;
+  right: 16px;
+  bottom: 500px;
   z-index: 9998;
 
   width: 56px;
