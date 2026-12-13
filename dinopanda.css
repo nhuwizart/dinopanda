@@ -1423,7 +1423,7 @@ h1, h2, h3 {
 
   background: transparent;
   border-radius: 50%;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  /* box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); */
 
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
