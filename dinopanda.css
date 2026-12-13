@@ -1108,6 +1108,35 @@ h1, h2, h3 {
   display: none !important;
 }
 
+/* Đảm bảo dự án ẩn không bị CSS ghi đè */
+.project-card[hidden],
+.project-more-btn[hidden] {
+  display: none !important;
+}
+
+.project-more-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.project-more-btn {
+  padding: 12px 28px;
+  background: #ffb800;
+  color: #222;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.project-more-btn:hover {
+  background: #e6a600;
+  transform: translateY(-2px);
+}
+
 /* Mobile */
 @media (max-width: 576px) {
   .project-tabs {

@@ -246,3 +246,73 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = document.querySelectorAll(".project-tab");
+  const projects = Array.from(document.querySelectorAll(".project-card"));
+  const moreBtn = document.querySelector("#projectMoreBtn");
+
+  const MAX_VISIBLE = 4;
+
+  let currentFilter = "all";
+  let isExpanded = false;
+
+  function updateProjects() {
+    // Lấy các dự án thuộc tab đang chọn
+    const filteredProjects = projects.filter(project => {
+      return currentFilter === "all" ||
+        project.dataset.category === currentFilter;
+    });
+
+    // Ẩn/hiện dự án
+    projects.forEach(project => {
+      const index = filteredProjects.indexOf(project);
+
+      const isVisible =
+        index !== -1 && (isExpanded || index < MAX_VISIBLE);
+
+      project.hidden = !isVisible;
+    });
+
+    // Hiển thị nút khi có hơn 4 dự án
+    if (moreBtn) {
+      const hasMore = filteredProjects.length > MAX_VISIBLE;
+
+      moreBtn.hidden = !hasMore;
+      moreBtn.textContent = isExpanded
+        ? "Thu gọn"
+        : "Xem thêm dự án";
+    }
+  }
+
+  // Xử lý chuyển tab
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      currentFilter = tab.dataset.filter;
+      isExpanded = false;
+
+      tabs.forEach(item => {
+        const isActive = item === tab;
+
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-selected", String(isActive));
+      });
+
+      updateProjects();
+    });
+  });
+
+  // Xử lý nút xem thêm / thu gọn
+  if (moreBtn) {
+    moreBtn.addEventListener("click", () => {
+      isExpanded = !isExpanded;
+      updateProjects();
+    });
+  }
+
+  // Khởi tạo
+  updateProjects();
+});
+
