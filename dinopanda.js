@@ -215,3 +215,34 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 })();
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const tabs = document.querySelectorAll(".project-tab");
+  const projects = document.querySelectorAll(".project-card");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const filter = tab.dataset.filter;
+
+      // Cập nhật trạng thái tab
+      tabs.forEach(item => {
+        const isActive = item === tab;
+
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-selected", isActive);
+      });
+
+      // Lọc dự án
+      projects.forEach(project => {
+        const category = project.dataset.category;
+
+        const isVisible =
+          filter === "all" || category === filter;
+
+        project.hidden = !isVisible;
+      });
+    });
+  });
+});

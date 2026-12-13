@@ -1070,6 +1070,61 @@ h1, h2, h3 {
   }
 }
 
+
+.project-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.project-tab {
+  padding: 10px 20px;
+  border: 1px solid #ddd;
+  border-radius: 30px;
+  background: #fff;
+  color: #222;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.project-tab:hover {
+  border-color: #ffb800;
+  color: #222;
+}
+
+.project-tab.active {
+  background: #ffb800;
+  border-color: #ffb800;
+  color: #222;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .project-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  .project-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-tab {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+}
+
+
 /* ==========================================================================
    Tablet Breakpoint (min-width: 768px)
    ========================================================================== */
@@ -1201,3 +1256,4 @@ h1, h2, h3 {
     gap: var(--space-8);
   }
 }
+
