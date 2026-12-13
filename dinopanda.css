@@ -1335,6 +1335,57 @@ h1, h2, h3 {
   }
 }
 
+.reference-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 14px;
+}
+
+.reference-tab {
+  padding: 10px 18px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: #444;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.reference-tab:hover,
+.reference-tab.active {
+  background: #ffb800;
+  border-color: #ffb800;
+  color: #222;
+}
+
+.reference-project-list .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .reference-tabs {
+    gap: 8px;
+  }
+
+  .reference-tab {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .reference-project-list .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
 /* Mobile */
 @media (max-width: 576px) {
   .project-tabs {

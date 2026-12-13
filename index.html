@@ -961,9 +961,39 @@
       </button>
     </div>
 
-    <div class="reference-modal-body" id="referenceModalBody">
-      <!-- Dự án sẽ được thêm bằng JavaScript -->
-    </div>
+    
+<div class="reference-modal-body" id="referenceModalBody">
+
+  <div class="reference-tabs" role="tablist" aria-label="Loại dự án tham khảo">
+    <button class="reference-tab active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-reference-tab="video">
+      Video
+    </button>
+
+    <button class="reference-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-reference-tab="mix">
+      Carousel mix
+    </button>
+
+    <button class="reference-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-reference-tab="exclusive">
+      Carousel độc quyền
+    </button>
+  </div>
+
+  <div class="reference-project-list" id="referenceProjectList"></div>
+
+</div>
+
   </div>
 </div>
     

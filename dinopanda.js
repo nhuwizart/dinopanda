@@ -316,16 +316,19 @@ document.addEventListener("DOMContentLoaded", () => {
   updateProjects();
 });
 
+
 document.addEventListener("DOMContentLoaded", () => {
   const modal = document.querySelector("#referenceModal");
-  const modalBody = document.querySelector("#referenceModalBody");
+  const projectList = document.querySelector("#referenceProjectList");
   const projectSection = document.querySelector("#projects");
 
-  if (!modal || !modalBody || !projectSection) return;
+  if (!modal || !projectList || !projectSection) return;
 
   const projectCards = Array.from(
     projectSection.querySelectorAll(".project-card")
   );
+
+  const tabs = modal.querySelectorAll(".reference-tab");
 
   const groupConfig = {
     video: {
@@ -342,57 +345,73 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  let allowedGroups = [];
   let lastFocusedElement = null;
 
-  // Mở popup và hiển thị dự án theo gói
-  function openReferenceModal(groups) {
-    modalBody.innerHTML = "";
+  function renderProjects(groupKey) {
+    const config = groupConfig[groupKey];
+    if (!config) return;
 
-    groups.forEach(groupKey => {
-      const config = groupConfig[groupKey];
-      if (!config) return;
+    projectList.innerHTML = "";
 
-      const matchingProjects = projectCards.filter(card => {
-        return card.dataset.category === config.category;
-      });
+    const matchingProjects = projectCards.filter(card =>
+      card.dataset.category === config.category
+    );
 
-      const groupSection = document.createElement("section");
-      groupSection.className = "reference-group";
+    if (matchingProjects.length === 0) {
+      projectList.innerHTML = `
+        <p class="reference-empty">
+          Dự án thuộc danh mục này đang được cập nhật.
+        </p>
+      `;
+      return;
+    }
 
-      const heading = document.createElement("h3");
-      heading.className = "reference-group-title";
-      heading.textContent = config.title;
+    const grid = document.createElement("div");
+    grid.className = "projects-grid";
 
-      groupSection.appendChild(heading);
+    matchingProjects.forEach(card => {
+      const clone = card.cloneNode(true);
 
-      if (matchingProjects.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.className = "reference-empty";
-        emptyMessage.textContent =
-          "Dự án thuộc danh mục này đang được cập nhật.";
-        groupSection.appendChild(emptyMessage);
-      } else {
-        const grid = document.createElement("div");
-        grid.className = "projects-grid";
+      clone.hidden = false;
+      clone.classList.remove("reveal");
+      clone.removeAttribute("style");
 
-        matchingProjects.forEach(card => {
-          const clone = card.cloneNode(true);
-
-          // Gỡ trạng thái ẩn và animation của card gốc
-          clone.hidden = false;
-          clone.classList.remove("reveal");
-          clone.removeAttribute("style");
-
-          grid.appendChild(clone);
-        });
-
-        groupSection.appendChild(grid);
-      }
-
-      modalBody.appendChild(groupSection);
+      grid.appendChild(clone);
     });
 
+    projectList.appendChild(grid);
+  }
+
+  function updateTabs() {
+    tabs.forEach(tab => {
+      const key = tab.dataset.referenceTab;
+      const isAllowed = allowedGroups.includes(key);
+      const isActive = isAllowed && tab.classList.contains("active");
+
+      tab.hidden = !isAllowed;
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+  }
+
+  function openModal(groups) {
+    allowedGroups = groups.filter(key => groupConfig[key]);
+
+    if (!allowedGroups.length) return;
+
     lastFocusedElement = document.activeElement;
+
+    tabs.forEach(tab => {
+      const isActive =
+        tab.dataset.referenceTab === allowedGroups[0];
+
+      tab.classList.toggle("active", isActive);
+      tab.setAttribute("aria-selected", String(isActive));
+    });
+
+    updateTabs();
+    renderProjects(allowedGroups[0]);
 
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
@@ -401,8 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.querySelector(".reference-modal-close")?.focus();
   }
 
-  // Đóng popup
-  function closeReferenceModal() {
+  function closeModal() {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
@@ -412,30 +430,48 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Click nút Tham khảo
+  // Mở popup từ nút Tham khảo
   document.querySelectorAll(".reference-trigger").forEach(button => {
     button.addEventListener("click", () => {
       const groups = button.dataset.referenceGroups
         .split(",")
-        .map(group => group.trim());
+        .map(item => item.trim());
 
-      openReferenceModal(groups);
+      openModal(groups);
     });
   });
 
-  // Click nút đóng hoặc vùng nền
-  modal.querySelectorAll("[data-close-modal]").forEach(element => {
-    element.addEventListener("click", closeReferenceModal);
+  // Chuyển đổi 3 thẻ trong popup
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.referenceTab;
+
+      if (!allowedGroups.includes(key)) return;
+
+      tabs.forEach(item => {
+        const isActive = item === tab;
+
+        item.classList.toggle("active", isActive);
+        item.setAttribute("aria-selected", String(isActive));
+      });
+
+      renderProjects(key);
+    });
   });
 
-  // Nhấn ESC để đóng
+  // Đóng popup
+  modal.querySelectorAll("[data-close-modal]").forEach(element => {
+    element.addEventListener("click", closeModal);
+  });
+
   document.addEventListener("keydown", event => {
     if (
       event.key === "Escape" &&
       modal.classList.contains("is-open")
     ) {
-      closeReferenceModal();
+      closeModal();
     }
   });
 });
+
 
