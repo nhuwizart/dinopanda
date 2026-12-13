@@ -316,3 +316,126 @@ document.addEventListener("DOMContentLoaded", () => {
   updateProjects();
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.querySelector("#referenceModal");
+  const modalBody = document.querySelector("#referenceModalBody");
+  const projectSection = document.querySelector("#projects");
+
+  if (!modal || !modalBody || !projectSection) return;
+
+  const projectCards = Array.from(
+    projectSection.querySelectorAll(".project-card")
+  );
+
+  const groupConfig = {
+    video: {
+      title: "Video",
+      category: "video"
+    },
+    mix: {
+      title: "Carousel mix",
+      category: "mix"
+    },
+    exclusive: {
+      title: "Carousel độc quyền",
+      category: "exclusive"
+    }
+  };
+
+  let lastFocusedElement = null;
+
+  // Mở popup và hiển thị dự án theo gói
+  function openReferenceModal(groups) {
+    modalBody.innerHTML = "";
+
+    groups.forEach(groupKey => {
+      const config = groupConfig[groupKey];
+      if (!config) return;
+
+      const matchingProjects = projectCards.filter(card => {
+        return card.dataset.category === config.category;
+      });
+
+      const groupSection = document.createElement("section");
+      groupSection.className = "reference-group";
+
+      const heading = document.createElement("h3");
+      heading.className = "reference-group-title";
+      heading.textContent = config.title;
+
+      groupSection.appendChild(heading);
+
+      if (matchingProjects.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "reference-empty";
+        emptyMessage.textContent =
+          "Dự án thuộc danh mục này đang được cập nhật.";
+        groupSection.appendChild(emptyMessage);
+      } else {
+        const grid = document.createElement("div");
+        grid.className = "projects-grid";
+
+        matchingProjects.forEach(card => {
+          const clone = card.cloneNode(true);
+
+          // Gỡ trạng thái ẩn và animation của card gốc
+          clone.hidden = false;
+          clone.classList.remove("reveal");
+          clone.removeAttribute("style");
+
+          grid.appendChild(clone);
+        });
+
+        groupSection.appendChild(grid);
+      }
+
+      modalBody.appendChild(groupSection);
+    });
+
+    lastFocusedElement = document.activeElement;
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    modal.querySelector(".reference-modal-close")?.focus();
+  }
+
+  // Đóng popup
+  function closeReferenceModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+
+    if (lastFocusedElement) {
+      lastFocusedElement.focus();
+    }
+  }
+
+  // Click nút Tham khảo
+  document.querySelectorAll(".reference-trigger").forEach(button => {
+    button.addEventListener("click", () => {
+      const groups = button.dataset.referenceGroups
+        .split(",")
+        .map(group => group.trim());
+
+      openReferenceModal(groups);
+    });
+  });
+
+  // Click nút đóng hoặc vùng nền
+  modal.querySelectorAll("[data-close-modal]").forEach(element => {
+    element.addEventListener("click", closeReferenceModal);
+  });
+
+  // Nhấn ESC để đóng
+  document.addEventListener("keydown", event => {
+    if (
+      event.key === "Escape" &&
+      modal.classList.contains("is-open")
+    ) {
+      closeReferenceModal();
+    }
+  });
+});
+
