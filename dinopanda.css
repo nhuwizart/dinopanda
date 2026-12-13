@@ -1103,6 +1103,11 @@ h1, h2, h3 {
   color: #222;
 }
 
+/* Force hide projects when filtered */
+.project-card[hidden] {
+  display: none !important;
+}
+
 /* Mobile */
 @media (max-width: 576px) {
   .project-tabs {
