@@ -1411,7 +1411,7 @@ h1, h2, h3 {
 .floating-zalo {
   position: fixed;
   right: 22px;
-  bottom: 100px;
+  bottom: 200px;
   z-index: 9998;
 
   width: 56px;
