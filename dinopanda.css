@@ -1494,7 +1494,9 @@ h1, h2, h3 {
   .section {
     padding: var(--space-16) 0;
   }
-
+  .hero-checklist{
+      display: block;
+  }
   .nav-toggle {
     display: none;
   }
