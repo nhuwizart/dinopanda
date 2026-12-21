@@ -1497,6 +1497,10 @@ h1, h2, h3 {
   .hero-checklist{
       display: block;
   }
+  .hero-checklist-line{
+      display: flex;
+
+  }
   .nav-toggle {
     display: none;
   }
