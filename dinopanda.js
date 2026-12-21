@@ -77,6 +77,7 @@
   const selectedNameEl = document.getElementById('selectedPackageName');
   const clearPackageBtn = document.getElementById('clearPackageBtn');
   const ctaEmail = document.getElementById('ctaEmail');
+  const contactHero = document.getElementById('hero');
   const contactSection = document.getElementById('contact');
 
   function updateEmailHref(packageName) {
@@ -140,7 +141,7 @@
      ------------------------------------------------------------------------ */
   const mobileStickyCta = document.getElementById('mobileStickyCta');
 
-  if (mobileStickyCta && contactSection && 'IntersectionObserver' in window) {
+  if (mobileStickyCta && contactSection && contactHero && 'IntersectionObserver' in window) {
     const stickyObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -151,6 +152,7 @@
     );
 
     stickyObserver.observe(contactSection);
+    stickyObserver.observe(contactHero);
   }
 
   /* ------------------------------------------------------------------------
