@@ -1600,8 +1600,7 @@ h1, h2, h3 {
   }
 
   .hero-grid {
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: var(--space-10);
+    display: block;
   }
 
   /* Horizontal 9:16 card on desktop for crisp scannability */
