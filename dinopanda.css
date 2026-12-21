@@ -68,7 +68,7 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   overflow-x: hidden;
-  padding-bottom: 76px; /* Space for mobile sticky CTA */
+ /* padding-bottom: 76px;  Space for mobile sticky CTA */
 }
 
 img {
