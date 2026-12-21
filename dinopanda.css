@@ -1442,6 +1442,12 @@ h1, h2, h3 {
   transform: scale(1.1);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
+.dk-display{
+    display: none;
+  }
+  .mb-display{
+    display: flex;
+  }
 
 /* Mobile */
 @media (max-width: 768px) {
@@ -1576,8 +1582,17 @@ h1, h2, h3 {
    ========================================================================== */
 
 @media (min-width: 1024px) {
+  .dk-display{
+    display: flex;
+  }
+   .mb-display{
+    display: none;
+  }
   .hero {
     padding-top: var(--space-12);
+  }
+  .hero-content {
+    display: flex;
   }
 
   .hero-grid {
