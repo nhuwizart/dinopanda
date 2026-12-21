@@ -1445,8 +1445,11 @@ h1, h2, h3 {
 .dk-display{
     display: none;
   }
-  .mb-display{
+  .mb-d-flex{
     display: flex;
+  }
+  .mb-d-block{
+    display: block;
   }
 
 /* Mobile */
@@ -1593,6 +1596,7 @@ h1, h2, h3 {
   }
   .hero-content {
     display: flex;
+    flex-direction: row-reverse;
   }
 
   .hero-grid {
