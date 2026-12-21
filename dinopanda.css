@@ -1536,9 +1536,7 @@ h1, h2, h3 {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-4);
   }
-  .package-price {
-    display: flex;
-  }
+  
   /* 2-column Featured Projects with 9:16 thumbnails */
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1605,6 +1603,9 @@ h1, h2, h3 {
   .bundle-grid {
     grid-template-columns: 1.05fr 1fr;
     gap: var(--space-8);
+  }
+  .package-price {
+    display: flex;
   }
 }
 
