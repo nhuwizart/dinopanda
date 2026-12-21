@@ -1442,7 +1442,7 @@ h1, h2, h3 {
   transform: scale(1.1);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
 }
-.dk-display{
+.dk-d-block, .dk-d-flex {
     display: none;
   }
   .mb-d-flex{
@@ -1505,6 +1505,7 @@ h1, h2, h3 {
   }
   .hero-checklist{
       display: block;
+      align-items: left;
   }
   .hero-checklist-line{
       display: flex;
@@ -1585,8 +1586,11 @@ h1, h2, h3 {
    ========================================================================== */
 
 @media (min-width: 1024px) {
-  .dk-display{
+  .dk-d-flex{
     display: flex;
+  }
+  .dk-d-block{
+    display: block;
   }
    .mb-d-flex, .mb-d-block{
     display: none;
