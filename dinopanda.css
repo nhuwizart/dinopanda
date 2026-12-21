@@ -835,6 +835,10 @@ h1, h2, h3 {
   color: var(--color-primary);
 }
 
+.bundle-price-full, .price-full{
+  text-decoration: line-through;
+}
+
 /* Special Monthly Growth Bundle */
 .bundle-card {
   position: relative;
