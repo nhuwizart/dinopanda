@@ -1509,6 +1509,7 @@ h1, h2, h3 {
   }
   .hero-checklist-line{
       display: flex;
+      justify-content: start;
 
   }
   .nav-toggle {
